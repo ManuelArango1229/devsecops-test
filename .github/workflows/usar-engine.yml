@@ -1,0 +1,16 @@
+name: Test DevSecOps Engine
+
+on:
+  workflow_dispatch:
+
+jobs:
+  security-test:
+    uses: ManuelArango1229/devsecops-engine-/.github/workflows/reusable-devsecops.yml@main
+    with:
+      target_image: 'bkimminich/juice-shop'
+      target_port: '3000'
+      service_name: 'juice-shop'
+      criticality: 'high'
+      environment: 'staging'
+    secrets:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
